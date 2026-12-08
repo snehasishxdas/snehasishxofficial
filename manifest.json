@@ -1,0 +1,29 @@
+{
+  "name": "Snehasish Das - Portfolio",
+  "short_name": "Snehasish Das",
+  "description": "Snehasish Das — Machine Learning & AI Engineer building intelligent, scalable, production-ready solutions with a cybersecurity foundation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/image.png",
+      "sizes": "1528x1528",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/image-tablet.png",
+      "sizes": "771x771",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/image-mobile.png",
+      "sizes": "1014x1014",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

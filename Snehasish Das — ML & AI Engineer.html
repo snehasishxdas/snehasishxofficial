@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snehasish Das - Portfolio</title>
+<meta name="description" content="Snehasish Das — Machine Learning & AI engineer building intelligent, scalable, production-ready solutions with a cybersecurity foundation.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="/image.png">
+<link rel="apple-touch-icon" href="/image.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="css">
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:#fff;color:#111;font-family:'Onest',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}ul{list-style:none}img{display:block}
+:focus-visible{outline:2px solid #b15f2c;outline-offset:2px}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+.shell{max-width:88rem;margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:640px){.shell{padding-inline:2rem}}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:200;border-radius:.875rem;background:#0a0a0a;padding:.5rem 1rem;font-size:.875rem;color:#fff}.skip:focus{top:1rem}
+svg{width:1em;height:1em;flex:none}
+/* reveals */
+.rv{opacity:0;transform:translate3d(0,var(--y,20px),0) scale(.985);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.ln{display:block;overflow:hidden}.ln>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.215,.61,.355,1);transition-delay:calc(var(--i,0)*120ms + var(--d,0ms))}
+.in .ln>span{transform:none}
+.wr .w{display:inline-block;opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.165,.84,.44,1);transition-delay:calc(var(--i)*35ms)}.wr.in .w{opacity:1;transform:none}
+/* loader - responsive artwork splits from the center over three seconds */
+#ld{position:fixed;inset:0;z-index:120;overflow:hidden;background:transparent;color:#fff}
+#ld .loader-art{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;background:#000}
+#ld .loader-art img{display:block;width:100%;height:100%;object-fit:cover}
+#ld .loader-art.left{clip-path:inset(0 50% 0 0);animation:loader-art-left 3s cubic-bezier(.76,0,.24,1) both}
+#ld .loader-art.right{clip-path:inset(0 0 0 50%);animation:loader-art-right 3s cubic-bezier(.76,0,.24,1) both}
+#ld .loader-panel{position:absolute;inset-block:0;z-index:1;width:50%;background:#000}
+#ld .loader-panel.left{left:0;animation:loader-panel-left 3s cubic-bezier(.76,0,.24,1) both}
+#ld .loader-panel.right{right:0;animation:loader-panel-right 3s cubic-bezier(.76,0,.24,1) both}
+#ld.failed{display:flex;align-items:center;justify-content:center;background:#000}
+#ld.failed .loader-art,#ld.failed .loader-panel{display:none;animation:none}
+#ld .load-error{z-index:3}
+@keyframes loader-art-left{0%,70%{transform:translateX(0);opacity:1}100%{transform:translateX(-50vw);opacity:0}}
+@keyframes loader-art-right{0%,70%{transform:translateX(0);opacity:1}100%{transform:translateX(50vw);opacity:0}}
+@keyframes loader-panel-left{0%,70%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+@keyframes loader-panel-right{0%,70%{transform:translateX(0)}100%{transform:translateX(100%)}}
+#ld.failed .pg{display:none}.load-error{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center}.load-error[hidden]{display:none}.load-error p{max-width:34ch!important}.load-error button{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.65rem 1.25rem;color:#fff;font-size:.8rem;transition:background .2s}.load-error button:hover{background:rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){#ld .loader-art,#ld .loader-panel{animation-duration:3s}}
+/* header */
+header{position:absolute;inset-inline:0;top:0;z-index:50}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem}
+@media(min-width:640px){.hd{padding-block:1.5rem}}
+.brand{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.brand:hover{transform:scale(1.04)}.brand svg{font-size:1.25rem;color:#b15f2c}
+nav ul{display:none;gap:2rem;font-size:.875rem;font-weight:500}@media(min-width:1024px){nav ul{display:flex}}
+nav button{opacity:.8;transition:all .3s}nav button:hover{opacity:1;transform:translateY(-2px)}
+.rt{display:flex;gap:.75rem;align-items:center}
+.chip{display:none;gap:.75rem;border:1px solid rgba(230,229,226,.8);background:rgba(255,255,255,.4);backdrop-filter:blur(4px);border-radius:.875rem;padding:.5rem .75rem;font-size:.75rem;color:rgba(17,17,17,.7)}@media(min-width:768px){.chip{display:flex}}
+.chip b{font-weight:500;color:#111;font-variant-numeric:tabular-nums}.chip .l{color:rgba(17,17,17,.45)}.chip .s{color:rgba(17,17,17,.3)}
+.menu{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(230,229,226,.8);background:rgba(255,255,255,.4);backdrop-filter:blur(4px);border-radius:.875rem;padding:.5rem 1rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;transition:background .3s}.menu:hover{background:rgba(255,255,255,.7)}.menu svg{font-size:.875rem}
+.menu span{display:none}@media(min-width:640px){.menu span{display:inline}}
+/* hero */
+#home{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 2rem 2rem;background:#c9c9c9}
+#home>.bg{position:absolute;inset:0;z-index:0}.bg img,.bg canvas{position:absolute;inset:0;width:100%;height:100%}.bg img{object-fit:cover;object-position:center}.bg canvas{pointer-events:none}
+@media(min-width:640px) and (max-width:1023px){.bg img{object-position:center}}
+@media(max-width:639px){.bg img{object-position:center}}
+.device-photo{display:none}
+@media(max-width:1023px){#home>.bg{display:none}.device-photo{display:block;width:100%;max-width:46rem;margin-inline:auto;overflow:hidden;border-radius:1.5rem;background:rgba(255,255,255,.16)}.device-photo picture{display:block;width:100%}.device-photo img{display:block;width:100%;height:auto}}
+.vg{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent,rgba(255,255,255,.35))}
+.wm{pointer-events:none;position:relative;grid-column:1/-1;inset-inline:auto;bottom:auto;z-index:1;width:100%;margin:0 auto 2rem;text-align:center;user-select:none;font-weight:700;line-height:1;font-size:clamp(1rem,14vw,13rem);white-space:nowrap;color:rgba(255,255,255,.4)}
+.hg{position:relative;z-index:20;order:1;display:flex;flex-direction:column;gap:2rem;padding-block:7rem 5rem}
+@media(min-width:1024px){.hg{display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem;padding-block:9rem 7rem}.hl{grid-column:span 7}.hr{grid-column:span 5;align-items:flex-end!important}}
+.hl{display:flex;flex-direction:column;gap:1.75rem}.hr{display:flex;flex-direction:column;align-items:flex-start;gap:2rem}
+.eb{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:rgba(17,17,17,.7)}.eb:before{content:"";width:.375rem;height:.375rem;border-radius:9999px;background:rgba(17,17,17,.5)}
+.eb.lt{color:rgba(255,255,255,.7)}.eb.lt:before{background:rgba(255,255,255,.6)}.eb.bd{border:1px solid #e6e5e2;border-radius:9999px;padding:.375rem 1rem}
+h1{max-width:24ch;font-size:2.25rem;font-weight:600;line-height:.98;letter-spacing:-.02em}@media(min-width:640px){h1{font-size:3rem}}@media(min-width:768px){h1{font-size:3.75rem}}
+h1 .ln{padding-bottom:.08em}
+.rate{font-size:.875rem;font-weight:500;color:rgba(17,17,17,.7)}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.pill{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pill:hover{transform:scale(1.04)}
+.pill>span{display:inline-flex;align-items:center;gap:.75rem;border-radius:9999px;font-size:.875rem;font-weight:500;padding:.875rem 1.75rem}
+.pill.a>span{padding:.375rem .375rem .375rem 1.5rem}
+.pill i{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;font-size:1rem;background:#0a0a0a;color:#fff;font-style:normal;transition:transform .35s}.pill:hover i{transform:translate(2px,-2px)}
+.pill.dark>span{background:#0a0a0a;color:#fff}.pill.dark i{background:#fff;color:#0a0a0a}
+.pill.light>span{background:#f1f0ee;color:#111}.pill.out>span{border:1px solid #e6e5e2;color:#111}
+.hc{width:100%;max-width:24rem;border-radius:1.25rem;background:rgba(255,255,255,.7);padding:.5rem;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(230,229,226,.7);backdrop-filter:blur(12px)}@media(min-width:1024px){.hc,.pt{width:19rem}}
+.hc .row{display:flex;gap:.5rem;cursor:pointer}.tile{aspect-ratio:1;width:6rem;display:grid;place-items:center;border-radius:.875rem;background:#0a0a0a;font-size:1.875rem;color:#cf8047}
+.pn{flex:1;border-radius:.875rem;background:rgba(241,240,238,.7);padding:.75rem;display:flex;flex-direction:column;justify-content:space-between}
+.slot{position:relative;min-height:3.25rem;transition:all .3s}.slot.sw{opacity:0;transform:translateY(var(--sy,14px))}
+.slot small{display:block;font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(17,17,17,.45)}.slot div{max-width:8rem;font-size:.875rem;font-weight:500;line-height:1.35}
+.cf{display:flex;justify-content:space-between;align-items:center}.dots{display:flex;gap:.25rem;align-items:center}.dots s{height:.25rem;width:.375rem;border-radius:9999px;background:rgba(17,17,17,.2);transition:all .3s}.dots s.on{width:1rem;background:rgba(17,17,17,.7)}
+.ar{display:flex;gap:.25rem}.ar button{width:1.75rem;height:1.75rem;display:grid;place-items:center;border-radius:9999px;background:#fff;color:rgba(17,17,17,.7);box-shadow:0 0 0 1px #e6e5e2}.ar button:hover{color:#111}.ar button:first-child svg{transform:rotate(180deg)}
+.pt{width:100%;max-width:24rem}.pt>p{margin-bottom:.75rem;font-size:.75rem;font-weight:500;color:rgba(17,17,17,.45)}@media(min-width:1024px){.pt>p{text-align:right}}
+.pt ul{display:grid;grid-template-columns:repeat(4,1fr);column-gap:1rem;row-gap:.75rem}
+.pt li{display:flex;align-items:center;gap:.375rem;font-size:.75rem;color:rgba(17,17,17,.7);opacity:.8;transition:all .3s}.pt li:hover{opacity:1;transform:translateY(-2px)}.pt li svg{font-size:.875rem;color:rgba(17,17,17,.4)}
+.sb{order:3;display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(17,17,17,.1);padding-block:1.25rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:rgba(17,17,17,.6);position:relative;z-index:20}
+.sb .m{display:none}@media(min-width:640px){.sb .m{display:inline}}
+/* about */
+#about>.about-intro{display:grid;grid-template-columns:1fr;align-items:center;gap:3rem;padding-block:5rem}
+@media(min-width:1024px){#about>.about-intro{grid-template-columns:1fr 1fr;padding-block:7rem}}
+.gl{position:relative;min-height:14rem}@media(min-width:1024px){.gl{min-height:20rem}}
+.gl>svg{position:absolute;left:-1rem;top:50%;transform:translateY(-50%);font-size:12rem;color:rgba(17,17,17,.1)}@media(min-width:640px){.gl>svg{font-size:16rem}}@media(min-width:1024px){.gl>svg{left:-1.5rem;font-size:20rem}}
+.gl .eb{position:relative}.gb{position:relative;margin-top:1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.875rem;color:rgba(17,17,17,.7)}.gb svg{font-size:1.5rem;color:#111}.gb span{max-width:14rem}
+.st{display:flex;flex-direction:column;gap:2.5rem}
+.ab{display:flex;flex-direction:column;gap:1rem;font-size:.9375rem;line-height:1.55;color:rgba(17,17,17,.65)}
+.skg,.cg{display:grid;grid-template-columns:1fr;gap:1.5rem}@media(min-width:768px){.skg,.cg{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.skg,.cg{grid-template-columns:repeat(3,1fr)}}
+.sk,.xp{border-radius:2rem;background:#f1f0ee;padding:1.5rem}@media(min-width:640px){.sk,.xp{padding:2rem}}
+.sv .sk,.sv .xp li{border-top:0}.sk h3,.xp h3{font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+.sk .tg,.xp .tg{margin-top:1.25rem}.sk .tg span,.xp .tg span{border-color:#dddcd8;background:#fff;color:#111;font-size:.8125rem;padding:.375rem .875rem}
+.xp .m{font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(17,17,17,.45);margin-bottom:.75rem}
+.xp p{margin-top:.75rem;max-width:46rem;font-size:.9375rem;line-height:1.55;color:rgba(17,17,17,.7)}
+.xp ul{margin-top:1rem;display:grid;gap:.5rem;font-size:.9375rem;color:rgba(17,17,17,.7)}.xp li:before{content:"— ";color:#b15f2c}
+.stk{display:flex;flex-direction:column;gap:1.5rem}
+#activityItems{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+@media(min-width:768px){#activityItems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){#activityItems{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#activityItems>.xp{min-width:0}
+h2.s{font-size:1.5rem;font-weight:500;line-height:1.35;letter-spacing:-.01em}@media(min-width:640px){h2.s{font-size:1.875rem}}.s em{font-style:normal;color:#8d8d8d}
+.fr{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;border-top:1px solid #e6e5e2;padding-top:1.5rem}
+.fr small{display:block;font-size:.875rem;color:rgba(17,17,17,.45);margin-bottom:.5rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:.75rem}
+.contact-links a,.contact-links>span{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:9999px;background:#f1f0ee;color:rgba(17,17,17,.7);font-size:.875rem;font-weight:500}
+.contact-links a{transition:all .3s}
+.contact-links a:hover{transform:scale(1.05);background:#e6e5e2;color:#111}
+.contact-links a svg,.contact-links>span svg{font-size:1rem;color:#b15f2c}
+.contact-links a.ac{background:#b15f2c;color:#fff}
+.contact-links a.ac svg{color:#fff}
+/* band */
+.band{display:flex;flex-direction:column;gap:.75rem;padding-block:2.5rem}@media(min-width:640px){.band{flex-direction:row;gap:1rem}}
+.band li{flex:1}.band li>div{display:grid;place-items:center;height:6rem;border-radius:9999px;font-size:1.875rem;font-weight:500;transition:transform .3s}.band li>div:hover{transform:scale(1.03)}
+@media(min-width:640px){.band li>div{height:10rem;font-size:2.25rem}}.band svg{font-size:2.25rem}@media(min-width:640px){.band svg{font-size:3rem}}
+/* portfolio */
+.pf{padding-block:2.5rem 5rem}@media(min-width:1024px){.pf{padding-bottom:7rem}}
+.ct{text-align:center}h2.t{font-size:2.25rem;font-weight:600;letter-spacing:-.02em;width:fit-content;margin:1.25rem auto 3rem}@media(min-width:640px){h2.t{font-size:3rem}}
+.cards{display:grid;grid-template-columns:1fr;gap:1.5rem}@media(min-width:768px){.cards{grid-template-columns:1fr 1fr}}
+.card{position:relative;min-height:32rem;overflow:hidden;border-radius:2rem;background:#0a0a0a;padding:1.5rem;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.05);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.card:hover{transform:translateY(-8px) scale(1.012)}
+@media(min-width:640px){.card{min-height:34rem;padding:2rem}}
+.competition-card{min-height:27rem}
+@media(min-width:1200px){#competitionCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.activity-intro{margin:.75rem 0 1.5rem;max-width:48rem;color:rgba(17,17,17,.6);line-height:1.55}
+#cards .cw{inset:2rem 0 auto;height:9rem;color:rgba(255,255,255,.12)}
+#cards .cb{z-index:1}
+#cards .mt,#competitionCards .mt{padding-right:3.25rem}
+.card .bdg{border:0;cursor:pointer}
+.card .bdg:disabled{cursor:default;opacity:.72}
+.card-arrow{position:absolute;top:1.5rem;right:1.5rem;z-index:3}
+@media(min-width:640px){.card-arrow{top:2rem;right:2rem}}
+.sk,.xp,.custom-card,.certificate-card{position:relative}
+.sk>.card-arrow,.xp>.card-arrow,.custom-card>.card-arrow,.certificate-card>.card-arrow{width:2.5rem;height:2.5rem;display:grid;place-items:center;border:1px solid rgba(17,17,17,.12);border-radius:9999px;background:rgba(255,255,255,.7);color:#111;transition:transform .25s,background .25s}
+.sk>.card-arrow,.xp>.card-arrow,.custom-card>.card-arrow,.certificate-card>.card-arrow{position:absolute;top:1rem;right:1rem}
+@media(min-width:640px){.sk>.card-arrow,.xp>.card-arrow,.custom-card>.card-arrow,.certificate-card>.card-arrow{top:1.25rem;right:1.25rem}}
+.sk>.card-arrow:not(:disabled):hover,.xp>.card-arrow:not(:disabled):hover,.custom-card>.card-arrow:not(:disabled):hover,.certificate-card>.card-arrow:not(:disabled):hover{transform:translate(2px,-2px);background:#fff}
+.sk>h3,.xp>h3,.custom-card>h3,.certificate-caption h3{padding-right:3rem}
+.xp>.m{padding-right:3rem}
+.card-arrow:disabled{cursor:default;opacity:.65}
+.mt{display:flex;justify-content:space-between;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.45)}
+.bdg{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:9999px;background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:transform .35s}.card:hover .bdg{transform:rotate(45deg) scale(1.08)}
+.cw{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:4.5rem;color:rgba(255,255,255,.9)}.cw sup{font-size:.75rem;color:rgba(255,255,255,.6)}
+.cb{position:absolute;inset-inline:1.5rem;bottom:1.5rem}@media(min-width:640px){.cb{inset-inline:2rem;bottom:2rem}}
+.cb h3{font-size:1.5rem;font-weight:500;letter-spacing:-.01em}@media(min-width:640px){.cb h3{font-size:1.875rem}}
+.cb p{margin-top:.5rem;max-width:28rem;font-size:.875rem;color:rgba(255,255,255,.55)}.tg{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem}.tg span{border:1px solid rgba(255,255,255,.25);border-radius:9999px;padding:.5rem 1rem;font-size:.875rem}
+.rv .tg>span{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--tag-i,0)*35ms)}.rv.in .tg>span{opacity:1;transform:translateY(0)}
+/* services */
+.sv{padding-block:5rem}@media(min-width:1024px){.sv{padding-block:7rem}}
+h2.sv2{margin:1.25rem 0 3rem;max-width:16ch;font-size:2.25rem;font-weight:600;letter-spacing:-.02em}@media(min-width:640px){h2.sv2{margin-bottom:3.5rem;font-size:3rem}}
+.sv li{border-top:1px solid #e6e5e2}.sv li:first-child{border-top:0}
+.rw{display:flex;align-items:center;gap:1rem;border-radius:1.25rem;padding:1.5rem 1.5rem;transition:all .4s cubic-bezier(.2,.8,.2,1)}.rw:hover{background:#f1f0ee;padding-left:2rem;padding-right:1.25rem}
+@media(min-width:640px){.rw{gap:1.5rem;padding-block:2rem}}
+.rw .n{width:1.75rem;font-size:.875rem;font-weight:500;color:rgba(17,17,17,.4)}@media(min-width:640px){.rw .n{width:2.5rem}}
+.rw h3{flex:1;font-size:1.5rem;font-weight:500;letter-spacing:-.01em}@media(min-width:640px){.rw h3{font-size:1.875rem}}@media(min-width:768px){.rw h3{font-size:2.25rem}}
+.rw p{display:none;max-width:20rem;font-size:.875rem;color:rgba(17,17,17,.55)}@media(min-width:1024px){.rw p{display:block}}
+.rw .b{width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:9999px;background:#0a0a0a;color:#fff;transition:transform .3s}@media(min-width:640px){.rw .b{width:3rem;height:3rem}}.rw:hover .b{transform:translateX(5px)}
+/* stats */
+.sp{border-radius:2rem;background:#0a0a0a;padding:3rem 1.5rem;color:#fff;margin-bottom:5rem}@media(min-width:640px){.sp{padding:4rem 2rem}}@media(min-width:768px){.sp{padding-inline:4rem}}@media(min-width:1024px){.sp{margin-bottom:7rem}}
+.sp h2{margin-top:1rem;max-width:20ch;font-size:1.875rem;font-weight:500;letter-spacing:-.01em}@media(min-width:768px){.sp h2{font-size:2.25rem}}
+.sg{margin-top:3.5rem;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;row-gap:3rem}@media(min-width:1024px){.sg{grid-template-columns:repeat(4,1fr)}}
+.sg b{display:block;font-size:3rem;font-weight:600;letter-spacing:-.02em}@media(min-width:640px){.sg b{font-size:3.75rem}}@media(min-width:768px){.sg b{font-size:4.5rem}}
+.sg span{display:block;margin-top:.75rem;font-size:.875rem;color:rgba(255,255,255,.55)}
+/* footer */
+footer{position:relative;overflow:hidden;border-radius:2rem 2rem 0 0;background:#0a0a0a;color:#fff}
+.fi{position:relative;z-index:10;padding-block:5rem 2.5rem}@media(min-width:1024px){.fi{padding-top:6rem}}
+.fc{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:4rem}@media(min-width:1024px){.fc{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.fc h2{max-width:20ch;font-size:2.25rem;font-weight:600;letter-spacing:-.02em}@media(min-width:640px){.fc h2{font-size:3rem}}@media(min-width:768px){.fc h2{font-size:3.75rem}}
+.cols{display:grid;grid-template-columns:1fr;gap:3rem;padding-block:4rem}@media(min-width:768px){.cols{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.cols{grid-template-columns:repeat(4,1fr)}}
+.cols .tl{font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.4);margin-bottom:1rem}.cols li{font-size:.875rem;margin-bottom:.5rem}
+.al{display:inline-block;opacity:.65;transition:all .3s}.al:hover{opacity:1;transform:translateX(4px)}
+.cols p{max-width:20rem;font-size:.875rem;color:rgba(255,255,255,.55);margin-top:.75rem}
+.lg{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;font-size:.75rem;color:rgba(255,255,255,.45)}@media(min-width:640px){.lg{flex-direction:row}}
+.fw{position:absolute;inset-inline:0;bottom:-1.5rem;z-index:0;text-align:center;pointer-events:none;user-select:none;font-weight:700;line-height:1;font-size:clamp(1rem,14vw,13rem);color:rgba(255,255,255,.05);white-space:nowrap;overflow:hidden}
+/* overlays */
+#nv{position:fixed;inset:0;z-index:115;display:flex;flex-direction:column;background:#0a0a0a;color:#fff;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}#nv.open{opacity:1;visibility:visible}
+.nt{display:flex;align-items:center;justify-content:space-between;padding-block:1.25rem}.nt .brand svg{color:#cf8047}
+.cl{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.15);border-radius:.875rem;padding:.5rem 1rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.7);transition:all .3s}.cl:hover{border-color:rgba(255,255,255,.4);color:#fff}.cl svg{font-size:.875rem}
+.nn{flex:1;display:flex;flex-direction:column;justify-content:center}.nn ul{display:flex;flex-direction:column;gap:.25rem}
+.nn button{display:flex;align-items:baseline;gap:1rem;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;transform:translateY(1rem);opacity:0;transition:all .5s ease-out;transition-delay:calc(var(--i)*45ms + 80ms)}
+@media(min-width:640px){.nn button{font-size:3.75rem}}.open .nn button{transform:none;opacity:1}
+.nn small{font-size:1rem;font-weight:400;color:rgba(255,255,255,.3);transition:color .3s}.nn button:hover small{color:#cf8047}.nn em{font-style:normal;color:rgba(255,255,255,.7);transition:color .3s}.nn button:hover em{color:#fff}
+.nb{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid rgba(255,255,255,.1);padding-block:1.5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.45)}@media(min-width:640px){.nb{flex-direction:row;justify-content:space-between}}
+.nb button{color:rgba(255,255,255,.7)}.nb button:hover{text-decoration:underline;color:#fff}
+#md{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;padding:1rem;background:rgba(17,17,17,.3);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}@media(min-width:640px){#md{align-items:center}}
+#md.open{opacity:1;visibility:visible}
+.pnl{position:relative;width:100%;max-width:32rem;max-height:calc(100vh - 2rem);overflow-y:auto;border-radius:2rem;background:#fff;padding:1.5rem;box-shadow:0 25px 50px rgba(0,0,0,.25),0 0 0 1px #e6e5e2;transform:translateY(28px);transition:transform .4s cubic-bezier(.22,1,.36,1)}@media(min-width:640px){.pnl{padding:2rem}}#md.open .pnl{transform:none}
+.x{position:absolute;right:1rem;top:1rem;width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;background:#f1f0ee;color:rgba(17,17,17,.6)}.x:hover{background:#e3e2df;color:#111}
+.pnl h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin-top:.375rem}@media(min-width:640px){.pnl h2{font-size:1.875rem}}
+.pnl .eb:before{background:#b15f2c}.pnl .hdb{margin-bottom:1.5rem}
+form{display:flex;flex-direction:column;gap:1rem}label{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:rgba(17,17,17,.5)}
+input,textarea{display:block;margin-top:.375rem;width:100%;border:1px solid #e6e5e2;background:rgba(241,240,238,.5);border-radius:.875rem;padding:.75rem 1rem;font:inherit;font-size:.875rem;text-transform:none;letter-spacing:0;color:#111;outline:none;resize:none;transition:all .2s}input:focus,textarea:focus{border-color:rgba(17,17,17,.3);background:#fff}
+.fb{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.75rem;color:rgba(17,17,17,.45)}
+.ok{display:none;flex-direction:column;align-items:center;text-align:center;padding-block:2rem;gap:1rem}.ok .lgo{width:3.5rem;height:3.5rem;display:grid;place-items:center;border-radius:9999px;background:#0a0a0a;color:#cf8047;font-size:1.5rem}.ok p{max-width:32ch;font-size:.875rem;color:rgba(17,17,17,.6)}
+.done form,.done .hdb{display:none}.done .ok{display:flex}
+.pic{position:relative;margin-top:1.5rem;max-width:34rem;aspect-ratio:16/10;overflow:hidden;border-radius:2rem;background:#f1f0ee;box-shadow:0 0 0 1px #e6e5e2}.pic img{width:100%;height:100%;object-fit:cover}
+.custom-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}@media(min-width:768px){.custom-grid{grid-template-columns:repeat(2,1fr)}}
+.custom-card{border:1px solid #e6e5e2;border-radius:1.5rem;padding:1.5rem;background:#fff}.custom-card h3{font-size:1.125rem;font-weight:600}.custom-card p{margin-top:.5rem;font-size:.9rem;line-height:1.55;color:rgba(17,17,17,.65)}.custom-card dl{display:grid;gap:.5rem;margin-top:.75rem}.custom-card dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#888}.custom-card dd{font-size:.875rem;line-height:1.45;overflow-wrap:anywhere}.custom-card a{color:#99501f;text-decoration:underline;text-underline-offset:2px}
+.certificate-grid{display:grid;grid-template-columns:1fr;gap:1rem}@media(min-width:640px){.certificate-grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.certificate-grid{grid-template-columns:repeat(3,1fr)}}
+.certificate-card{overflow:hidden;border:1px solid #e6e5e2;border-radius:1.25rem;background:#fff}.certificate-media{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:#f1f0ee}.certificate-media img{width:100%;height:100%;object-fit:contain}.certificate-file{font-size:2rem;font-weight:600;color:#99501f}.certificate-caption{padding:1rem}.certificate-caption h3{font-size:.95rem;font-weight:600}.certificate-caption a{display:inline-block;margin-top:.5rem;font-size:.75rem;color:#99501f;text-decoration:underline}
+.contact-layout{display:grid;grid-template-columns:1fr;gap:2rem}@media(min-width:1024px){.contact-layout{grid-template-columns:.8fr 1.2fr}}
+.contact-form{padding:1.5rem;border-radius:1.5rem;background:#f1f0ee}@media(min-width:640px){.contact-form{padding:2rem}}.contact-form .fb{margin-top:0}.form-status{min-height:1.25rem;font-size:.8rem;color:#555}.form-status.error{color:#b42318}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.admin-tabs button{border:1px solid #e6e5e2;border-radius:9999px;padding:.5rem 1rem;font-size:.75rem}.admin-tabs button[aria-selected="true"]{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.admin-panel[hidden]{display:none}.admin-list{display:grid;gap:.75rem;margin-top:1rem}.admin-card{border:1px solid #e6e5e2;border-radius:1rem;padding:1rem}.admin-card h3{font-size:1rem}.admin-card p{white-space:pre-wrap;overflow-wrap:anywhere}.admin-card .admin-meta{font-size:.75rem;color:#777}.admin-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}.admin-actions button,.admin-actions a{border:1px solid #e6e5e2;border-radius:9999px;padding:.4rem .8rem;font-size:.75rem}
+#adm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(17,17,17,.45);backdrop-filter:blur(12px);padding:1rem;overflow:auto}
+#adm[hidden]{display:none}
+#adminLogin[hidden],#adminEditor[hidden]{display:none}
+.admc{width:100%;max-width:48rem;max-height:94vh;overflow:auto;border-radius:1.5rem;background:#fff;padding:1.25rem;box-shadow:0 25px 50px rgba(0,0,0,.25),0 0 0 1px #e6e5e2}
+@media(min-width:640px){.admc{padding:2rem}}
+.admc h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em}.admc p{margin:.5rem 0 1.25rem;font-size:.875rem;color:rgba(17,17,17,.6)}
+.admm{min-height:1.25rem;margin-top:.75rem;font-size:.75rem;color:#b15f2c}
+.admr{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem}
+.admr button,#admbar button{border-radius:9999px;border:1px solid #e6e5e2;background:#fff;padding:.5rem 1rem;font-size:.75rem;font-weight:500}
+.admr .dk,#admbar .dk{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+#adminFields{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:1rem}
+#adminFields label{display:block}
+#adminFields input,#adminFields textarea,select{width:100%;margin-top:.35rem;border:1px solid #e6e5e2;border-radius:.75rem;padding:.7rem .8rem;background:#fff;color:#111;font:inherit;font-size:.875rem}
+#adminFields textarea{min-height:5rem;resize:vertical}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.admin-top button{width:2.5rem;height:2.5rem;border-radius:9999px;background:#f1f0ee}
+.admin-controls{display:grid;grid-template-columns:1fr;gap:.75rem;align-items:end}
+@media(min-width:640px){.admc{padding:2rem}.admin-controls{grid-template-columns:1fr auto}}
+.admin-controls label{display:block}
+.admin-note{padding:.75rem 1rem;border-radius:.75rem;background:#f1f0ee;color:#555;font-size:.75rem;line-height:1.5}
+.admin-status{margin-right:auto;align-self:center;font-size:.8125rem;color:#555}
+#admbar{position:fixed;left:0;right:0;top:0;z-index:300;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.625rem 1rem;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 #e6e5e2;font-size:.75rem}#admbar .sp{flex:1}
+#admed{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:310;width:min(34rem,94vw);border-radius:1.25rem;background:#fff;padding:1rem;box-shadow:0 20px 40px rgba(0,0,0,.25),0 0 0 1px #e6e5e2}
+#admed textarea{width:100%;border:1px solid #e6e5e2;border-radius:.875rem;padding:.75rem;font:inherit;font-size:.875rem;resize:vertical}
+.adm *:hover{outline:1px dashed rgba(177,95,44,.7);outline-offset:2px}.adm #admbar *:hover,.adm #admed *:hover{outline:0}.adm header{top:3rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.ln>span,.wr .w,.rv .tg>span{opacity:1!important;transform:none!important}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lg" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="au" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="gb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></g></symbol>
+<symbol id="xx" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="cd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+<symbol id="st" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></symbol>
+<symbol id="mn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM12 17c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6zm5.535-5.274l-6.535 3.635v-7.27l6.535 3.635z"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.1 18.5H5.16V9.04H8.1v9.46ZM6.63 7.75a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Zm11.87 10.75h-2.94v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.3V9.04h2.82v1.29h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.95 3.56 4.48v5.21Z"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.2 3.5H4.5a1 1 0 0 0-1 1c.5 8.4 7.2 15.1 15.6 15.6a1 1 0 0 0 1-1v-2.7l-4.2-1.1-1.7 2.2a14 14 0 0 1-6.1-6.1l2.2-1.7-1.1-4.2Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+
+<div id="ld" role="status" aria-label="Loading Snehasish Das portfolio">
+<picture class="loader-art left" aria-hidden="true"><source media="(max-width: 600px)" srcset="/animation_mobile.png"><source media="(max-width: 1024px)" srcset="/animation_tablet.png"><img src="/animation_desktop.png" alt="" fetchpriority="high"></picture>
+<picture class="loader-art right" aria-hidden="true"><source media="(max-width: 600px)" srcset="/animation_mobile.png"><source media="(max-width: 1024px)" srcset="/animation_tablet.png"><img src="/animation_desktop.png" alt="" fetchpriority="high"></picture>
+<div class="loader-panel left" aria-hidden="true"></div><div class="loader-panel right" aria-hidden="true"></div>
+<div class="load-error" id="loaderError" hidden role="alert"><p>The live portfolio is taking longer than expected. Check your connection and try again.</p><button id="loaderRetry" type="button">Retry connection</button></div></div>
+
+<header><div class="shell hd rv" style="--y:-14px;--d:150ms" data-h>
+<button class="brand" data-go="home"><svg><use href="#lg"/></svg>Snehasish Das</button>
+<nav><ul><li><button data-go="home" aria-current="page">Home</button></li><li><button data-go="about">About</button></li><li><button data-go="careers">Experience</button></li><li><button data-go="services">Skills</button></li><li><button data-go="works">Projects</button></li><li><button data-go="certs">Certificates</button></li><li><button data-req data-request-type="contact">Contact</button></li></ul></nav>
+<div class="rt"><div class="chip"><span class="l">Local time</span><b id="tm">9:41am</b><span class="s">•</span><b id="dt" style="font-variant-numeric:normal">12 March, 2025</b></div>
+<button class="menu" id="mo"><svg><use href="#mn"/></svg><span>Menu</span></button></div></div></header>
+
+<main id="main">
+<section id="home" data-order-id="home"><div class="bg"><img id="base" alt="Snehasish Das" src="/image.png"><canvas id="cv" aria-hidden="true"></canvas></div>
+<div class="vg"></div>
+<div class="shell hg"><div class="hl">
+<span class="eb rv" style="--y:10px;--d:200ms">Machine Learning & AI Engineer</span>
+<h1 class="lr" style="--d:250ms"><span class="ln" style="--i:0"><span>Engineering Intelligence.</span></span><span class="ln" style="--i:1"><span>Building the Future</span></span><span class="ln" style="--i:2"><span>with AI.</span></span></h1>
+<figure class="device-photo"><picture><source media="(min-width:640px) and (max-width:1023px)" srcset="/image-tablet.png"><img id="devicePhoto" alt="Snehasish Das" decoding="async" src="/image-mobile.png"></picture></figure>
+<p class="rv" style="--d:550ms;max-width:34rem;line-height:1.5;color:rgba(17,17,17,.75)">I am Snehasish Das, a Machine Learning and AI Engineer focused on developing intelligent, scalable, and practical technology solutions. I translate complex technical concepts into useful applications.</p><div class="rate rv" style="--d:650ms;display:flex;align-items:center;gap:.75rem"><span style="color:#b15f2c;display:flex;font-size:1rem"><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg><svg><use href="#st"/></svg></span>B.Tech CSE (Cybersecurity), UEM Kolkata · 8.0 CGPA</div>
+<div class="ctas rv" style="--d:750ms"><button class="pill a dark" data-go="works"><span>View Selected Projects<i><svg><use href="#ar"/></svg></i></span></button><button class="pill out" data-go="about"><span>Contact Details</span></button><button class="pill out" data-req data-request-type="connect"><span>Professional Connection</span></button></div></div>
+<div class="hr"><div class="hc rv" style="--y:16px;--d:400ms"><div class="row" id="hcard"><div class="tile"><svg><use href="#lg"/></svg></div><div class="pn"><div class="slot" id="slot"></div><div class="cf"><div class="dots" id="dots"></div><div class="ar"><button id="pv" aria-label="Previous"><svg><use href="#ar"/></svg></button><button id="nx" aria-label="Next"><svg><use href="#ar"/></svg></button></div></div></div></div></div>
+<div class="pt rv" style="--y:14px;--d:550ms"><p>Built with</p><ul id="stack"></ul></div></div><div class="wm rv" style="--d:300ms">SNEHASISH</div></div>
+<div class="shell sb rv" style="--d:900ms"><span>Building since 2024</span><span class="m">Open to opportunities</span><span>Scroll to explore ↓</span></div></section>
+
+<section id="about" data-order-id="about">
+<div class="shell about-intro"><div class="gl"><svg><use href="#gb"/></svg><span class="eb">About Me</span><figure class="pic rv"><img id="pic" alt="Snehasish Das" loading="lazy" src="/image.png"></figure><div class="gb rv" style="--y:12px"><svg><use href="#gb"/></svg><span>Developing practical AI and technology solutions.</span></div></div>
+<div class="st"><h2 class="s wr" id="stm">I build intelligent systems that solve real-world challenges.</h2><div class="ab rv" id="aboutContent" style="--y:12px"></div>
+<div class="fr rv" style="--y:12px;--d:200ms"><div><small>Connect with me</small><div class="contact-links" id="contactLinks"></div></div>
+<button class="pill a out" data-req data-request-type="contact"><span>Contact Me<i><svg><use href="#ar"/></svg></i></span></button></div></div>
+</div>
+</section>
+
+<section id="careers" data-order-id="experience"><div class="shell sv" style="padding-block:3rem"><span class="eb rv">Professional Experience</span><h2 class="sv2 lr" style="--d:120ms;max-width:32ch"><span class="ln"><span>Experience in Security and AI Engineering</span></span></h2><div id="experienceItems" class="stk"></div><div id="objectiveContent" class="xp rv" style="margin-top:1.5rem"></div></div></section>
+
+<section id="services" data-order-id="skills"><div class="shell sv"><span class="eb rv">Technical Skills</span><h2 class="sv2 lr" style="--d:120ms"><span class="ln"><span>Technical Skills & Tools</span></span></h2><ul id="svl" class="skg"></ul></div></section>
+
+<section id="statement" data-order-id="statement"><ul class="shell band">
+<li class="rv" style="--y:28px"><div style="background:#f1f0ee">I</div></li>
+<li class="rv" style="--y:28px;--d:120ms"><div style="background:linear-gradient(to bottom right,#cf8047,#97501f);color:#fff">Build</div></li>
+<li class="rv" style="--y:28px;--d:240ms"><div style="background:#0a0a0a;color:#fff"><svg><use href="#ar"/></svg></div></li>
+<li class="rv" style="--y:28px;--d:360ms"><div style="background:rgba(241,240,238,.6);color:rgba(17,17,17,.35)">Smarter</div></li></ul></section>
+
+<section id="works" data-order-id="projects"><div class="shell pf"><div class="ct rv"><span class="eb bd">Portfolio</span></div>
+<h2 class="t lr" style="--d:120ms"><span class="ln"><span>Featured Projects</span></span></h2><ul class="cards" id="cards"></ul></div></section>
+
+<section id="certs" data-order-id="certifications"><div class="shell sv" style="padding-block:3rem"><span class="eb rv">Certifications & Development</span><h2 class="sv2 lr" style="--d:120ms;max-width:36ch"><span class="ln"><span>Certificates & Credentials</span></span></h2><div class="skg rv" id="certificationItems"></div><div class="certificate-grid" id="certificateItems"><p>Loading certificates…</p></div></div></section>
+
+<section id="competitions" data-order-id="competitions"><div class="shell pf"><div class="ct rv"><span class="eb bd">Competitions</span></div><h2 class="t lr"><span class="ln"><span>Challenges & Competitions</span></span></h2><p class="activity-intro rv" id="competitionDescription"></p><div class="cards" id="competitionCards"></div></div></section>
+
+<section id="activities" data-order-id="activities"><div class="shell sv"><span class="eb rv">Extracurricular Activities</span><p class="activity-intro rv" id="activityIntro">Leadership, volunteering, and community contributions.</p><div id="activityItems" class="stk"></div></div></section>
+
+<section id="metrics" data-order-id="metrics"><div class="shell"><div class="sp rv" style="--y:40px"><span class="eb lt">By the numbers</span><h2 class="lr" style="--d:120ms"><span class="ln"><span>Selected achievements and areas of focus.</span></span></h2><ul class="sg" id="sg"></ul></div></div></section>
+<div id="customSections" hidden></div>
+</main>
+
+<footer><div class="shell fi"><div class="fc"><div><h2 class="lr"><span class="ln" style="--i:0"><span>Let’s Build</span></span><span class="ln" style="--i:1"><span>Meaningful Technology.</span></span></h2><p class="rv" style="margin-top:1.5rem;max-width:34rem;font-size:.9375rem;color:rgba(255,255,255,.6)">I welcome conversations with professionals, researchers, and organizations exploring practical AI solutions. I am open to collaboration, research, and engineering opportunities.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem"><button class="pill a light" data-req data-request-type="contact"><span>Contact Me<i><svg><use href="#au"/></svg></i></span></button><button class="pill a light" data-req data-request-type="connect"><span>Professional Connection<i><svg><use href="#au"/></svg></i></span></button><button class="pill a light" data-req data-request-type="idea"><span>Discuss a Project<i><svg><use href="#au"/></svg></i></span></button></div></div>
+<div class="cols"><div><div class="brand" style="font-size:1.125rem"><svg><use href="#lg"/></svg>Snehasish Das</div><p>Machine Learning and AI Engineer developing intelligent systems and practical technology solutions.</p></div>
+<div><div class="tl">Explore</div><ul><li><button class="al" data-go="about">About</button></li><li><button class="al" data-go="careers">Experience</button></li><li><button class="al" data-go="works">Projects</button></li><li><button class="al" data-req data-request-type="contact">Contact</button></li></ul></div>
+<div><div class="tl">Credentials</div><ul><li><button class="al" data-go="certs">View certificates</button></li></ul></div>
+<div><div class="tl">Connect</div><ul><li><button class="al" data-go="about">Contact details</button></li><li><button class="al" data-req data-request-type="idea">Discuss a project</button></li></ul></div></div>
+<div class="lg"><span>© 2026 Snehasish Das. All rights reserved.</span><span style="display:flex;gap:1.5rem"><button class="al" data-go="home">Back to top</button><a class="al" href="#admin">Admin</a></span></div></div><div class="fw">SNEHASISH</div></footer>
+
+<div id="nv" role="dialog" aria-label="Menu"><div class="shell nt"><div class="brand"><svg><use href="#lg"/></svg>Snehasish Das</div><button class="cl" data-close><svg><use href="#xx"/></svg>Close</button></div>
+<div class="shell nn"><ul id="nl"></ul></div><div class="shell nb"><span id="ntm">Local time</span><button data-req>Start a project →</button></div></div>
+
+<div id="md" role="dialog" aria-modal="true"><div class="pnl"><button class="x" data-close aria-label="Close"><svg><use href="#xx"/></svg></button>
+<div class="hdb"><span class="eb">Contact</span><h2 id="modalHeading">Send me a message.</h2></div>
+<form id="fm" data-message-form><input type="hidden" name="type" value="connect"><label>Name<input name="name" autocomplete="name" required maxlength="120" placeholder="Your name"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+91"></label><label>Subject<input name="subject" required maxlength="200" placeholder="Inquiry subject"></label><label>Details<textarea name="message" rows="4" required maxlength="10000" placeholder="Provide details about your inquiry or project."></textarea></label>
+<div class="fb"><span class="form-status" role="status" aria-live="polite">Your inquiry will be reviewed and responded to as appropriate.</span><button class="pill a dark" type="submit"><span>Send message<i><svg><use href="#au"/></svg></i></span></button></div></form>
+<div class="ok"><div class="lgo"><svg><use href="#lg"/></svg></div><h2>Message received</h2><p>Thank you for reaching out. I will review your message and respond as appropriate.</p><button class="pill dark" data-close><span>Close</span></button></div></div></div>
+
+<div id="adm" hidden><section class="admc" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+<div class="admin-top"><div><span class="eb">Admin editor</span><h2 id="adminTitle">Manage portfolio sections</h2></div><button id="adminClose" aria-label="Close admin editor">×</button></div>
+<div id="adminLogin"><p>Sign in to edit this portfolio.</p><form id="adminLoginForm"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required><div class="admr"><span class="admin-status" id="adminLoginStatus" role="status" aria-live="polite"></span><button class="dk" type="submit">Sign in</button></div></form></div>
+<div id="adminEditor" hidden>
+<p>Choose a section, then add, edit, or remove its entries. Save publishes changes to the live site.</p>
+<div class="admin-tabs" role="tablist"><button type="button" data-admin-tab="content" aria-selected="true">Portfolio</button><button type="button" data-admin-tab="certificates" aria-selected="false">Certificates</button><button type="button" data-admin-tab="messages" aria-selected="false">Messages</button></div>
+<div id="adminContentPanel" class="admin-panel">
+<div class="admin-note">Edit portfolio content, add custom sections and nested entries, or adjust the order shown on the live site. Duplicate entries are rejected. The profile photo appears in the portfolio and favicon.</div>
+<div class="admin-controls" style="margin-top:.75rem"><label>Website section order<select id="adminOrderSection"></select></label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="pill out" id="adminOrderUp" type="button"><span>Move up</span></button><button class="pill out" id="adminOrderDown" type="button"><span>Move down</span></button></div></div>
+<div class="admin-controls"><label>Section<select id="adminSection"></select></label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="pill out" id="adminNewSection" type="button"><span>+ Add section</span></button><button class="pill out" id="adminDeleteSection" type="button"><span>Delete section</span></button></div></div>
+<div id="customSectionFields" hidden><div class="admin-controls" style="margin-top:.75rem"><label>Section title<input id="customSectionTitle" maxlength="120"></label><label>Section introduction<input id="customSectionDescription" maxlength="2000"></label></div></div>
+<div class="admin-controls" style="margin-top:.75rem"><label>Entry<select id="adminEntry"></select></label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="pill out" id="adminAdd" type="button"><span>+ Add entry</span></button><button class="pill out" id="adminDelete" type="button"><span>Delete entry</span></button></div></div>
+<form id="adminFields"></form>
+<div class="admm" id="adminStatus" role="status" aria-live="polite"></div>
+<div class="admr"><button id="adminDiscard" type="button">Discard changes</button><button id="adminSave" class="dk" type="button">Save & publish</button></div></div>
+<div id="adminCertificatesPanel" class="admin-panel" hidden><p>Upload an image or PDF certificate. Images are displayed in a landscape frame on the live site.</p><form id="certificateForm"><label>Certificate title<input name="title" required maxlength="200"></label><label>PDF or image (PNG, JPEG, WebP)<input name="file" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" required></label><div class="admr"><span class="admin-status" id="certificateStatus" role="status" aria-live="polite"></span><button class="dk" type="submit">Upload certificate</button></div></form><div class="admin-list" id="adminCertificateList"></div></div>
+<div id="adminMessagesPanel" class="admin-panel" hidden><div class="admin-controls"><label>Show messages<select id="messageFilter"><option value="all">All</option><option value="pending">Pending</option><option value="replied">Replied</option></select></label><button id="refreshMessages" type="button">Refresh inbox</button></div><div class="admin-list" id="adminMessageList"></div><div class="admm" id="messageStatus" role="status" aria-live="polite"></div></div>
+<div class="admr"><button id="adminLogout" type="button">Sign out</button></div>
+</section></div>
+
+<script type="module" id="app">
+class Lenis{
+ constructor(){this.listeners=new Set();this.stopped=false}
+ raf(){ }
+ start(){this.stopped=false;document.documentElement.style.overflow='';document.body.style.overflow=''}
+ stop(){this.stopped=true}
+ on(type,callback){if(type==='scroll')this.listeners.add(callback)}
+ scrollTo(options){window.scrollTo(options)}
+}
+const PRIS=[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&e.matches('.skip,svg[width="0"],#ld,header,main,footer,#nv,#md')).map(e=>e.outerHTML).join('\n');
+scrollTo(0,0);
+const $=s=>document.querySelector(s),H=document.documentElement;
+const loaderStart=performance.now();
+const lenis=new Lenis({smoothWheel:true});
+(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0);
+const stop=()=>{lenis.stop();Object.assign(H.style,{position:'relative',overflow:'hidden',height:'100%'})};
+const start=()=>{lenis.start();['position','overflow','height'].forEach(k=>H.style[k]='')};
+function grid(){const w=innerWidth,red=(1920-w)/1920*100,s=16-16*(red*.6666)/100;s>16?H.style.fontSize=s+'px':H.style.removeProperty('font-size')}
+grid();addEventListener('resize',grid);
+const goTo=id=>{const e=document.getElementById(id);if(!e)return;lenis.stop();setTimeout(()=>{scrollTo({top:e.getBoundingClientRect().top+pageYOffset,behavior:'smooth'});setTimeout(()=>lenis.start(),100)},50)};
+window.__route=()=>{if(location.pathname==='/contact')openMd('contact')};
+const ico=(i,c='')=>`<svg class="${c}"><use href="#${i}"/></svg>`;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function loadSiteContent(){
+ while(true){
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const response=await fetch('/api/site-content',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw new Error(`Live content request failed (${response.status}).`);
+    const content=await response.json(),keys=['about','projects','skills','experience','certifications','leadership','objective'];
+    if(!content||keys.some(key=>!Array.isArray(content[key])))throw new Error('Neon returned incomplete portfolio content.');
+    if(content.customSections!==undefined&&!Array.isArray(content.customSections))throw new Error('Neon returned invalid custom sections.');
+    return content;
+   }catch(error){if(attempt===2)console.error('Could not load live portfolio content after retries:',error);else await wait(400*(2**attempt))}
+  }
+  $('#ld').classList.add('failed');$('#loaderError').hidden=false;
+  await new Promise(resolve=>$('#loaderRetry').addEventListener('click',resolve,{once:true}));
+  $('#loaderError').hidden=true;$('#ld').classList.remove('failed');
+ }
+}
+const SD=await loadSiteContent();
+SD.t=SD.t||{};
+SD.customSections=Array.isArray(SD.customSections)?SD.customSections:[];
+SD.sectionOrder=Array.isArray(SD.sectionOrder)?SD.sectionOrder:[];
+function defaultMetrics(){
+ const credentialSection=SD.customSections.find(section=>section.id==='key-certifications');
+ return [
+  {value:String((SD.projects||[]).length),suffix:'',label:'Featured projects'},
+  {value:String((SD.skills||[]).length),suffix:'',label:'Skill areas'},
+  {value:String((SD.certifications||[]).length+(credentialSection?.entries.length||0)),suffix:'',label:'Credential groups'},
+  {value:'8',suffix:'.0',label:'CGPA through 5th semester'}
+ ];
+}
+SD.metrics=Array.isArray(SD.metrics)?SD.metrics:defaultMetrics();
+const DEFAULT_SECTION_ORDER=['home','about','experience','skills','statement','projects','certifications','competitions','activities','metrics'];
+const COMBINED_CUSTOM_SECTIONS=new Set(['activities','competitions','key-certifications','contact-profiles']);
+const sectionLabels={home:'Home',about:'About',experience:'Professional Experience',skills:'Technical Skills',statement:'Build Statement',projects:'Projects',certifications:'Certificates & Credentials',competitions:'Competitions',activities:'Extracurricular Activities',metrics:'Selected Achievements'};
+function availableSectionOrder(){
+ return [...DEFAULT_SECTION_ORDER,...SD.customSections.filter(section=>!COMBINED_CUSTOM_SECTIONS.has(section.id)).map(section=>`custom:${section.id}`)];
+}
+function getSectionOrder(){
+ const available=availableSectionOrder(),allowed=new Set(available),saved=Array.isArray(SD.sectionOrder)?SD.sectionOrder:[];
+ const order=saved.filter((id,index)=>allowed.has(id)&&saved.indexOf(id)===index);
+ return [...order,...available.filter(id=>!order.includes(id))];
+}
+function applySectionOrder(){
+ const main=$('#main'),placeholder=$('#customSections'),sections=new Map();
+ main.querySelectorAll(':scope > [data-order-id]').forEach(section=>sections.set(section.dataset.orderId,section));
+ if(placeholder)placeholder.querySelectorAll(':scope > [data-order-id]').forEach(section=>sections.set(section.dataset.orderId,section));
+ getSectionOrder().forEach(id=>{const section=sections.get(id);if(section)main.append(section)});
+}
+let P=Array.isArray(SD.projects)?SD.projects:[],S=Array.isArray(SD.skills)?SD.skills:[];
+let ST=[];
+const NV=['Home','About','Experience','Skills','Projects','Certificates','Competitions','Activities'],IDS=['home','about','careers','services','works','certs','competitions','activities'];
+const CI=[['Generative AI','LLMs and RAG systems.'],['Cybersecurity','Threats found early.'],['Backend','APIs that scale.']];
+const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const tagsHtml=items=>(Array.isArray(items)?items:[]).map(item=>`<span>${escapeHtml(item)}</span>`).join('');
+function safeLink(value){
+ try{const parsed=new URL(value);return ['http:','https:','mailto:','tel:'].includes(parsed.protocol)?parsed.href:''}catch{return ''}
+}
+function cardArrow(value,title){
+ const url=safeLink(value),label=`Open ${title||'item'}`;
+ if(!url)return `<button class="bdg card-arrow" type="button" disabled aria-label="${escapeHtml(label)} (no link available)">${ico('au')}</button>`;
+ return `<a class="bdg card-arrow" href="${escapeHtml(url)}" aria-label="${escapeHtml(label)}"${/^https?:/.test(url)?' target="_blank" rel="noopener noreferrer"':''}>${ico('au')}</a>`;
+}
+function getContactIcon(title) {
+  const t = title.toLowerCase();
+  if (t.includes('linkedin')) return 'linkedin';
+  if (t.includes('github')) return 'github';
+  if (t.includes('instagram')) return 'in';
+  if (t.includes('email') || t.includes('mail')) return 'mail';
+  if (t.includes('phone') || t.includes('tel')) return 'phone';
+  if (t.includes('location') || t.includes('address')) return 'pin';
+  return 'gb';
+}
+function renderSiteSections(){
+ P=Array.isArray(SD.projects)?SD.projects:[];S=Array.isArray(SD.skills)?SD.skills:[];
+ const about=Array.isArray(SD.about)?SD.about:[];
+ $('#cards').innerHTML=P.map((p,i)=>`<li class="rv" style="--y:48px;--d:${i*90}ms"><article class="card">${cardArrow(p.link,p.title)}<div class="mt"><span>${escapeHtml(p.category)}${p.year?' — '+escapeHtml(p.year):''}</span></div><div class="cw">${ico('lg')}<sup>®</sup></div><div class="cb"><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p><div class="tg">${tagsHtml(p.tags)}</div></div></article></li>`).join('');
+ $('#svl').innerHTML=S.map((s,i)=>`<li class="rv sk" style="--y:24px;--d:${i*80}ms">${cardArrow(s.link,s.category)}<h3>${escapeHtml(s.category)}</h3><div class="tg">${tagsHtml(s.items)}</div></li>`).join('');
+ $('#aboutContent').innerHTML=about.map(item=>`<p>${escapeHtml(item.text)}</p>`).join('');
+ $('#experienceItems').innerHTML=(SD.experience||[]).map(item=>`<article class="xp rv">${cardArrow(item.link,item.title)}<div class="m">${escapeHtml(item.meta||item.category)}</div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p><ul>${(item.responsibilities||[]).map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul></article>`).join('');
+ const certifications=(SD.certifications||[]),extraCertifications=(SD.customSections||[]).find(section=>section.id==='key-certifications');
+ const normalize=value=>String(value||'').trim().toLocaleLowerCase().replace(/\s+/g,' ');
+ const knownCredentials=new Set(certifications.flatMap(item=>[item.category,...(item.items||[])].map(normalize)));
+ const uniqueCredentialEntries=(extraCertifications?.entries||[]).filter(entry=>{
+  const key=normalize(entry.title||entry.description);
+  if(!key||knownCredentials.has(key))return false;
+  knownCredentials.add(key);return true;
+ });
+ $('#certificationItems').innerHTML=[
+  ...certifications.map(item=>`<article class="xp rv">${cardArrow(item.link,item.category)}<h3>${escapeHtml(item.category)}</h3>${item.description?`<p>${escapeHtml(item.description)}</p>`:''}<div class="tg">${tagsHtml(item.items)}</div></article>`),
+  ...uniqueCredentialEntries.map(entry=>`<article class="xp rv">${cardArrow(entry.link,entry.title)}<h3>${escapeHtml(entry.title)}</h3>${entry.description?`<p>${escapeHtml(entry.description)}</p>`:''}${(entry.fields||[]).length?`<div class="tg">${tagsHtml(entry.fields.map(field=>`${field.label}: ${field.value}`))}</div>`:''}</article>`)
+ ].join('');
+ const competitionSection=(SD.customSections||[]).find(section=>section.id==='competitions');
+ $('#competitionDescription').textContent=competitionSection?.description||'Selected participation in academic and technology-focused competitions.';
+ $('#competitionCards').innerHTML=(competitionSection?.entries||[]).map((entry,index)=>`<article class="card competition-card rv" style="--y:48px;--d:${index*90}ms">${cardArrow(entry.link,entry.title)}<div class="mt"><span>Competition${entry.fields?.length?` — ${escapeHtml(entry.fields[0].value)}`:''}</span></div><div class="cw">${ico('lg')}<sup>®</sup></div><div class="cb"><h3>${escapeHtml(entry.title)}</h3><p>${escapeHtml(entry.description)}</p>${(entry.fields||[]).length>1?`<div class="tg">${tagsHtml(entry.fields.slice(1).map(field=>`${field.label}: ${field.value}`))}</div>`:''}</div></article>`).join('');
+ const activitySection=(SD.customSections||[]).find(section=>section.id==='activities');
+ $('#activityIntro').textContent=activitySection?.description||'Leadership, volunteering, and community contributions.';
+ const activityEntries=[
+  ...(SD.leadership||[]).map(item=>({category:item.category,title:item.title,description:item.description,link:item.link})),
+  ...(activitySection?.entries||[]).map(item=>({category:'Community contribution',title:item.title,description:item.description,link:item.link,fields:item.fields||[]}))
+ ];
+ const seenActivities=new Set();
+ $('#activityItems').innerHTML=activityEntries.filter(item=>{
+  const key=normalize(item.title||item.description);
+  if(!key||seenActivities.has(key))return false;
+  seenActivities.add(key);return true;
+ }).map(item=>`<article class="xp rv">${cardArrow(item.link,item.title)}<div class="m">${escapeHtml(item.category||'Community contribution')}</div><h3>${escapeHtml(item.title)}</h3>${item.description?`<p>${escapeHtml(item.description)}</p>`:''}${item.fields?.length?`<div class="tg">${tagsHtml(item.fields.map(field=>`${field.label}: ${field.value}`))}</div>`:''}</article>`).join('');
+ const objective=(SD.objective||[])[0]||{paragraphs:[],opportunities:[]};
+ $('#objectiveContent').innerHTML=`${cardArrow(objective.link,'Career objective')}<div class="m">Career objective</div><h3>Areas of professional focus</h3>${(objective.paragraphs||[]).map(text=>`<p>${escapeHtml(text)}</p>`).join('')}<div class="m" style="margin:1.5rem 0 0">Areas of professional interest</div><div class="tg" style="margin-top:.75rem">${tagsHtml(objective.opportunities)}</div>`;
+ document.querySelectorAll('#main > [data-order-id^="custom:"]').forEach(section=>section.remove());
+ const publicCustomSections=(SD.customSections||[]).filter(section=>!COMBINED_CUSTOM_SECTIONS.has(section.id));
+ $('#customSections').innerHTML=publicCustomSections.map((section,index)=>`<section class="sv" data-order-id="custom:${escapeHtml(section.id)}"><div class="shell"><span class="eb rv">${escapeHtml(section.title)}</span>${section.description?`<p class="rv" style="margin:.75rem 0 1.5rem;max-width:48rem;color:rgba(17,17,17,.6)">${escapeHtml(section.description)}</p>`:''}<div class="custom-grid">${(section.entries||[]).map((entry,entryIndex)=>{
+   const link=safeLink(entry.link),linkMarkup=link?`<a href="${escapeHtml(link)}"${/^https?:/.test(link)?' target="_blank" rel="noopener noreferrer"':''}>${escapeHtml(entry.description)}</a>`:escapeHtml(entry.description);
+   const details=(entry.fields||[]).map(field=>`<div><dt>${escapeHtml(field.label)}</dt><dd>${escapeHtml(field.value)}</dd></div>`).join('');
+   return `<article class="custom-card rv" style="--d:${entryIndex*60}ms">${cardArrow(entry.link,entry.title)}<h3>${escapeHtml(entry.title)}</h3>${entry.description?`<p>${linkMarkup}</p>`:''}${details?`<dl>${details}</dl>`:''}</article>`
+  }).join('')}</div></div></section>`).join('');
+ // Render contact links in about page footer
+ const contactSection = (SD.customSections||[]).find(s => s.id === 'contact-profiles');
+ if (contactSection) {
+   $('#contactLinks').innerHTML = contactSection.entries.map(entry => {
+     const link = safeLink(entry.link);
+     const icon = getContactIcon(entry.title);
+     return link ? `<a href="${escapeHtml(link)}"${/^https?:/.test(link)?' target="_blank" rel="noopener noreferrer"':''}><svg><use href="#${icon}"/></svg>${escapeHtml(entry.title)}</a>` : `<span><svg><use href="#${icon}"/></svg>${escapeHtml(entry.title)}: ${escapeHtml(entry.description)}</span>`;
+   }).join('');
+ } else $('#contactLinks').innerHTML='';
+ ST=SD.metrics.map(item=>[item.value,item.suffix,item.label]);
+ $('#sg').innerHTML=ST.map((s,i)=>`<li class="rv" style="--d:${i*90}ms"><b><span class="cu" data-v="${escapeHtml(s[0])}">0</span>${escapeHtml(s[1])}</b><span>${escapeHtml(s[2])}</span></li>`).join('');
+ applySectionOrder();
+}
+function renderCertificates(certificates){
+ const target=$('#certificateItems');
+ if(!certificates.length){target.innerHTML='<p>No certificates have been added yet.</p>';return}
+ target.innerHTML=certificates.map(certificate=>{
+   const url=`/api/certificate?id=${encodeURIComponent(certificate.id)}`;
+   const media=certificate.mime_type==='application/pdf'
+    ?`<a class="certificate-media" href="${url}" target="_blank" rel="noopener"><span class="certificate-file" aria-label="PDF certificate">PDF</span></a>`
+    :`<a class="certificate-media" href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${escapeHtml(certificate.title)}" loading="lazy"></a>`;
+   return `<article class="certificate-card rv"><a class="bdg card-arrow" href="${url}" target="_blank" rel="noopener" aria-label="Open certificate ${escapeHtml(certificate.title)}">${ico('au')}</a>${media}<div class="certificate-caption"><h3>${escapeHtml(certificate.title)}</h3><a href="${url}" target="_blank" rel="noopener">${certificate.mime_type==='application/pdf'?'Open PDF':'View certificate'}</a></div></article>`;
+  }).join('');
+ ready();
+}
+async function loadPublicCertificates(){
+ try{
+  const response=await fetch('/api/certificates',{cache:'no-store'}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not load certificates.');
+  renderCertificates(body.certificates||[]);
+ }catch(error){console.error('Could not load portfolio certificates:',error);$('#certificateItems').innerHTML='<p>Certificates could not be loaded right now. Please try again later.</p>'}
+}
+renderSiteSections();
+loadPublicCertificates();
+const contentChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('snehasish-portfolio'):null;
+async function syncPublishedContent(){
+ if(!$('#adm').hidden)return;
+ try{
+  const response=await fetch('/api/site-content',{cache:'no-store'});
+  if(!response.ok)throw new Error(`Live content refresh failed (${response.status}).`);
+  const content=await response.json(),keys=['about','projects','skills','experience','certifications','leadership','objective'];
+  if(!content||keys.some(key=>!Array.isArray(content[key]))||!Array.isArray(content.customSections))throw new Error('The published portfolio content is incomplete.');
+  keys.forEach(key=>{SD[key]=content[key]});
+  SD.customSections=content.customSections;
+  SD.sectionOrder=Array.isArray(content.sectionOrder)?content.sectionOrder:[];
+  SD.metrics=Array.isArray(content.metrics)?content.metrics:defaultMetrics();
+  renderSiteSections();ready();lt=0;cnt();
+ }catch(error){console.error('Could not refresh published portfolio content:',error)}
+}
+contentChannel?.addEventListener('message',event=>{
+ if(event.data==='content-published')void syncPublishedContent();
+ if(event.data==='certificates-published')void loadPublicCertificates();
+});
+$('#stack').innerHTML=['Python','PyTorch','Scikit-learn','React.js','Node.js','MongoDB','Google Cloud'].map(n=>`<li>${ico('cd')}${n}</li>`).join('');
+$('#nl').innerHTML=NV.map((n,i)=>`<li><button data-go="${IDS[i]}" style="--i:${i}"><small>0${i+1}</small><em>${n}</em></button></li>`).join('');
+const TN=new Map(),STM={html:'',keys:[]};
+const SKIP='script,style,svg,#ld,.cu,#tm,#dt,#ntm,#num,#slot,#dots';
+function txInit(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,i=0;
+ while(n=w.nextNode()){const v=n.nodeValue,t=v.trim();if(!t||n.parentElement.closest(SKIP))continue;
+   const k=(i++)+':'+t.slice(0,24);TN.set(n,k);
+   if(typeof SD.t[k]==='string')n.nodeValue=v.match(/^\s*/)[0]+SD.t[k]+v.match(/\s*$/)[0]}
+ const sm=document.getElementById('stm');STM.html=sm.innerHTML;
+ const w2=document.createTreeWalker(sm,NodeFilter.SHOW_TEXT);while(n=w2.nextNode())if(TN.has(n))STM.keys.push(TN.get(n));
+}
+// about words
+const stm=$('#stm');stm.innerHTML='I develop practical solutions across artificial intelligence, software engineering, and cybersecurity.';
+txInit();let wi=0;const split=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',wi++);s.textContent=t;f.append(s)});c.replaceWith(f)}else split(c)});split(stm);
+// clock
+const mo=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function clk(){const d=new Date(),h=d.getHours(),t=(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+(h<12?'am':'pm');$('#tm').textContent=t;$('#dt').textContent=d.getDate()+' '+mo[d.getMonth()]+', '+d.getFullYear();$('#ntm').textContent='Local time — '+t}
+clk();setInterval(clk,1000);
+// carousel
+let ci=0;const slot=$('#slot'),dots=$('#dots');
+function draw(){slot.innerHTML=`<small>${CI[ci][0]}</small><div>${CI[ci][1]}</div>`;dots.innerHTML=CI.map((_,i)=>`<s class="${i==ci?'on':''}"> </s>`).join('')}
+function step(d){slot.style.setProperty('--sy',-14*d+'px');slot.classList.add('sw');setTimeout(()=>{ci=(ci+d+CI.length)%CI.length;draw();slot.style.setProperty('--sy',14*d+'px');requestAnimationFrame(()=>slot.classList.remove('sw'))},200)}
+draw();$('#hcard').onclick=()=>step(1);$('#pv').onclick=e=>{e.stopPropagation();step(-1)};$('#nx').onclick=e=>{e.stopPropagation();step(1)};
+// overlays
+const nv=$('#nv'),md=$('#md');let esc=null;
+const lock=()=>{stop()},unlock=()=>{if(!nv.classList.contains('open')&&!md.classList.contains('open'))start()};
+const openNav=()=>{nv.classList.add('open');lock()},closeNav=()=>{nv.classList.remove('open');unlock()};
+const openMd=type=>{closeNav();const form=$('#fm');form.elements.type.value=type;$('#modalHeading').textContent=type==='idea'?'Share your project proposal.':type==='connect'?'Discuss a professional connection.':'Send me a message.';md.classList.add('open');lock()},closeMd=()=>{md.classList.remove('open');unlock();setTimeout(()=>{md.classList.remove('done');$('#fm').reset()},300)};
+$('#mo').onclick=openNav;
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();if(md.classList.contains('open'))closeMd()}});
+md.onclick=e=>{if(e.target===md)closeMd()};
+$('.pnl').onclick=e=>e.stopPropagation();
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),r=e.target.closest('[data-req]'),c=e.target.closest('[data-close]');
+ if(c){nv.contains(c)?closeNav():closeMd();return}
+ if(r){openMd(r.dataset.requestType||'connect');return}
+ if(g){const id=g.dataset.go;const wasOpen=nv.classList.contains('open');closeNav();setTimeout(()=>goTo(id),wasOpen?80:0)}
+ if(e.target.closest('a[href="#"]'))e.preventDefault()});
+document.querySelectorAll('[data-message-form]').forEach(form=>form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const submit=form.querySelector('button[type="submit"]'),status=form.querySelector('.form-status');
+ const data=Object.fromEntries(new FormData(form).entries());
+ data.type=form.dataset.messageType||data.type||'contact';
+ submit.disabled=true;status.textContent='Sending…';status.classList.remove('error');
+ try{
+  const response=await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not send your message.');
+  if(form.id==='fm'){md.classList.add('done')}else{form.reset();status.textContent='Thanks — your message was sent successfully.'}
+ }catch(error){console.error('Could not send portfolio inquiry:',error);status.textContent=error.message;status.classList.add('error')}
+ finally{submit.disabled=false}
+}));
+// loader - 3 seconds, then split animation, then show page
+stop();
+setTimeout(()=>{$('#ld').remove();ready();start();window.__route&&window.__route()},Math.max(0,3000-(performance.now()-loaderStart)));
+function ready(){document.querySelectorAll('.stk').forEach(group=>[...group.children].forEach((item,i)=>item.style.setProperty('--d',`${i*100}ms`)));
+ document.querySelectorAll('.rv .tg').forEach(group=>[...group.children].forEach((tag,i)=>tag.style.setProperty('--tag-i',i)));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+ document.querySelectorAll('.rv,.lr,.wr').forEach(e=>io.observe(e))}
+// count-up
+let lt=0;
+function cnt(){const now=performance.now();if(now-lt<30)return;lt=now;const vh=innerHeight;document.querySelectorAll('.cu').forEach(e=>{const r=e.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh-r.top)/(vh/2+r.height/2))),decimals=(e.dataset.v.split('.')[1]||'').length;e.textContent=(Number(e.dataset.v)*p).toFixed(decimals)})}
+lenis.on('scroll',cnt);addEventListener('resize',cnt);cnt();
+// Section editor; all writes are handled by the authenticated server API.
+(()=>{
+const dialog=$('#adm'),login=$('#adminLogin'),editor=$('#adminEditor'),loginForm=$('#adminLoginForm'),password=$('#adminPassword'),loginStatus=$('#adminLoginStatus'),sectionSelect=$('#adminSection'),entrySelect=$('#adminEntry'),fields=$('#adminFields'),status=$('#adminStatus'),orderSelect=$('#adminOrderSection');
+const keys=['about','projects','skills','experience','certifications','leadership','objective','metrics'];
+const config={
+ about:{label:'About',fields:[['title','Entry name'],['text','Paragraph','long']]},
+ projects:{label:'Projects',fields:[['title','Project title'],['category','Category'],['year','Year'],['description','Description','long'],['tags','Skills and technologies, one per line','list'],['link','Card link (optional)']]},
+ skills:{label:'Technical Skills',fields:[['category','Skill category'],['items','Skills, one per line','list'],['link','Card link (optional)']]},
+ experience:{label:'Professional Experience',fields:[['category','Category'],['title','Role title'],['meta','Organization and details'],['description','Description','long'],['responsibilities','Responsibilities, one per line','list'],['link','Card link (optional)']]},
+ certifications:{label:'Certificates & Credentials',fields:[['category','Category'],['description','Description','long'],['items','Credentials, one per line','list'],['link','Card link (optional)']]},
+ leadership:{label:'Extracurricular Activities — Leadership',fields:[['category','Category'],['title','Role or activity'],['description','Description','long'],['link','Card link (optional)']]},
+ objective:{label:'Professional Focus',fields:[['paragraphs','Career objective paragraphs, one per line','list'],['opportunities','Areas of professional interest, one per line','list'],['link','Card link (optional)']]},
+ metrics:{label:'Statistics',fields:[['value','Number','number'],['suffix','Suffix (optional)'],['label','Description']]}
+};
+let dirty=false,selectedIndex=-1,selectedTab='content',adminMessages=[],adminCertificates=[];
+const currentSection=()=>sectionSelect.value;
+const selectedCustom=()=>SD.customSections.find(section=>`custom:${section.id}`===currentSection());
+function sectionItems(section){return Array.isArray(SD[section])?SD[section]:[]}
+function setStatus(message,isError){status.textContent=message;status.style.color=isError?'#b42318':''}
+function setLoginStatus(message,isError){loginStatus.textContent=message;loginStatus.style.color=isError?'#b42318':''}
+function setTab(tab){
+ selectedTab=tab;
+ document.querySelectorAll('[data-admin-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.adminTab===tab)));
+ $('#adminContentPanel').hidden=tab!=='content';
+ $('#adminCertificatesPanel').hidden=tab!=='certificates';
+ $('#adminMessagesPanel').hidden=tab!=='messages';
+ if(tab==='certificates')loadAdminCertificates();
+ if(tab==='messages')loadMessages();
+}
+function renderSectionOptions(){
+ const selected=currentSection();sectionSelect.replaceChildren();
+ keys.forEach(key=>{const option=document.createElement('option');option.value=key;option.textContent=config[key].label;sectionSelect.append(option)});
+ (SD.customSections||[]).forEach(section=>{const option=document.createElement('option');option.value=`custom:${section.id}`;option.textContent=section.id==='activities'?'Extracurricular Activities — Community':section.id==='competitions'?'Competitions':section.id==='key-certifications'?'Certificates & Credentials — Highlights':section.id==='contact-profiles'?'Contact links':section.title;sectionSelect.append(option)});
+ sectionSelect.value=[...sectionSelect.options].some(option=>option.value===selected)?selected:keys[0];
+ renderOrderOptions();
+}
+function renderOrderOptions(preferred){
+ const current=preferred||orderSelect.value||getSectionOrder()[0],order=getSectionOrder();
+ orderSelect.replaceChildren();
+ order.forEach(id=>{const option=document.createElement('option');option.value=id;option.textContent=sectionLabels[id]||(SD.customSections.find(section=>`custom:${section.id}`===id)?.title||'Custom section');orderSelect.append(option)});
+ orderSelect.value=order.includes(current)?current:order[0];
+ const index=order.indexOf(orderSelect.value);
+ $('#adminOrderUp').disabled=index<=0;$('#adminOrderDown').disabled=index<0||index>=order.length-1;
+}
+function currentEntries(){
+ const custom=selectedCustom();
+ return custom?custom.entries:sectionItems(currentSection());
+}
+function entryName(section,item,index){
+ if(item.title||item.category||item.text||item.description||item.label)return item.title||item.category||item.text||item.description||item.label;
+ return `${config[section]?.label||selectedCustom()?.title||'Section'} entry ${index+1}`;
+}
+function blankEntry(section){
+ if(selectedCustom())return{id:crypto.randomUUID(),title:'',description:'',link:'',fields:[]};
+ const result={};config[section].fields.forEach(([key,,type])=>{result[key]=type==='list'?[]:''});return result;
+}
+function appendField(label,value){
+ const wrap=document.createElement('label'),row=document.createElement('div'),name=document.createElement('input'),content=document.createElement('textarea'),remove=document.createElement('button');
+ wrap.textContent='Additional detail';row.style.cssText='display:grid;grid-template-columns:1fr;gap:.5rem';
+ name.value=label;name.maxLength=80;name.dataset.detailLabel=String(fields.querySelectorAll('[data-detail-label]').length);
+ name.setAttribute('aria-label','Detail label');
+ content.value=value;content.maxLength=2000;content.rows=2;content.dataset.detailValue=name.dataset.detailLabel;content.setAttribute('aria-label','Detail value');
+ remove.type='button';remove.textContent='Remove detail';remove.dataset.removeDetail=name.dataset.detailLabel;
+ row.append(name,content,remove);wrap.append(row);fields.append(wrap);
+}
+function renderEntryFields(){
+ fields.replaceChildren();
+ const custom=selectedCustom(),item=currentEntries()[selectedIndex];
+ $('#customSectionFields').hidden=!custom;
+ $('#adminDeleteSection').disabled=!custom;
+ if(custom){$('#customSectionTitle').value=custom.title;$('#customSectionDescription').value=custom.description}
+ if(!item)return;
+ if(custom){
+  [['title','Entry title','input'],['description','Description','textarea'],['link','Link (optional)','input']].forEach(([key,label,type])=>{
+   const wrap=document.createElement('label'),control=document.createElement(type==='textarea'?'textarea':'input');
+   wrap.textContent=label;control.dataset.customField=key;control.value=item[key]||'';
+   if(key==='description')control.rows=4;
+   wrap.append(control);fields.append(wrap);
+  });
+  (item.fields||[]).forEach(field=>appendField(field.label,field.value));
+  const add=document.createElement('button');add.type='button';add.textContent='+ Add detail';add.dataset.addDetail='true';fields.append(add);
+  return;
+ }
+ const section=currentSection();
+ config[section].fields.forEach(([key,label,type])=>{
+  const wrap=document.createElement('label'),control=document.createElement(type==='long'||type==='list'?'textarea':'input');
+  if(type==='number'){control.type='number';control.min='0';control.step='any'}
+  wrap.textContent=label;control.dataset.field=key;
+  control.value=type==='list'?(Array.isArray(item[key])?item[key].join('\n'):''):(item[key]||'');
+  if(type==='long')control.rows=4;if(type==='list')control.rows=5;
+  wrap.append(control);fields.append(wrap);
+ });
+}
+function renderEntryOptions(){
+ const section=currentSection(),items=currentEntries();entrySelect.replaceChildren();
+ items.forEach((item,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=entryName(section,item,index);entrySelect.append(option)});
+ if(items.length){selectedIndex=Math.min(Math.max(selectedIndex,0),items.length-1);entrySelect.value=String(selectedIndex)}
+ else{selectedIndex=-1;const option=document.createElement('option');option.value='';option.textContent='No entries yet';entrySelect.append(option)}
+ $('#adminDelete').disabled=items.length===0;$('#adminAdd').disabled=section==='objective'&&items.length>0;
+ renderEntryFields();
+}
+function makePayload(){const payload={};keys.forEach(key=>{payload[key]=sectionItems(key)});payload.customSections=SD.customSections||[];payload.sectionOrder=getSectionOrder();return payload}
+function updateSite(){renderSiteSections();ready();lt=0;cnt()}
+sectionSelect.addEventListener('change',()=>{selectedIndex=0;renderEntryOptions();setStatus('Unsaved changes are kept until you save or discard them.')});
+entrySelect.addEventListener('change',()=>{selectedIndex=entrySelect.value===''?-1:Number(entrySelect.value);renderEntryFields()});
+orderSelect.addEventListener('change',()=>renderOrderOptions(orderSelect.value));
+function moveSection(direction){
+ const order=getSectionOrder(),index=order.indexOf(orderSelect.value),target=index+direction;
+ if(index<0||target<0||target>=order.length)return;
+ [order[index],order[target]]=[order[target],order[index]];
+ SD.sectionOrder=order;dirty=true;renderOrderOptions(order[target]);updateSite();
+ setStatus('Section order changed. Save & publish to update the live site.');
+}
+$('#adminOrderUp').addEventListener('click',()=>moveSection(-1));
+$('#adminOrderDown').addEventListener('click',()=>moveSection(1));
+$('#customSectionTitle').addEventListener('input',event=>{
+ const custom=selectedCustom();if(!custom)return;
+ custom.title=event.target.value;const option=sectionSelect.selectedOptions[0];if(option)option.textContent=custom.title||'Untitled section';
+ renderOrderOptions();dirty=true;setStatus('Unsaved changes.');
+});
+$('#customSectionDescription').addEventListener('input',event=>{const custom=selectedCustom();if(!custom)return;custom.description=event.target.value;dirty=true;setStatus('Unsaved changes.')});
+fields.addEventListener('input',event=>{
+ const control=event.target,item=currentEntries()[selectedIndex];if(!item)return;
+ if(control.dataset.customField){item[control.dataset.customField]=control.value;dirty=true;setStatus('Unsaved changes.');const option=entrySelect.options[selectedIndex];if(option)option.textContent=entryName(currentSection(),item,selectedIndex);return}
+ if(control.dataset.detailLabel!==undefined){const index=Number(control.dataset.detailLabel);if(item.fields[index])item.fields[index].label=control.value;dirty=true;setStatus('Unsaved changes.');return}
+ if(control.dataset.detailValue!==undefined){const index=Number(control.dataset.detailValue);if(item.fields[index])item.fields[index].value=control.value;dirty=true;setStatus('Unsaved changes.');return}
+ const key=control.dataset.field;if(!key)return;
+ const definition=config[currentSection()].fields.find(field=>field[0]===key);
+ item[key]=definition[2]==='list'?control.value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean):control.value;
+ dirty=true;setStatus('Unsaved changes.');const option=entrySelect.options[selectedIndex];if(option)option.textContent=entryName(currentSection(),item,selectedIndex);
+});
+fields.addEventListener('click',event=>{
+ const custom=selectedCustom(),item=currentEntries()[selectedIndex];if(!custom||!item)return;
+ if(event.target.dataset.addDetail){
+  let index=item.fields.length+1,label=`Detail ${index}`;
+  while(item.fields.some(field=>field.label.toLocaleLowerCase()===label.toLocaleLowerCase()))label=`Detail ${++index}`;
+  item.fields.push({label,value:''});dirty=true;renderEntryFields();setStatus('Detail added. Save to publish it.');return;
+ }
+ if(event.target.dataset.removeDetail!==undefined){
+  item.fields.splice(Number(event.target.dataset.removeDetail),1);dirty=true;renderEntryFields();setStatus('Detail removed. Save to publish it.');
+ }
+});
+$('#adminAdd').addEventListener('click',()=>{
+ const section=currentSection(),custom=selectedCustom();if(section==='objective'&&sectionItems(section).length)return;
+ if(custom)custom.entries.push(blankEntry(section));else{SD[section]=sectionItems(section);SD[section].push(blankEntry(section))}
+ selectedIndex=currentEntries().length-1;dirty=true;renderEntryOptions();setStatus('New entry added. Save to publish it.');
+});
+$('#adminDelete').addEventListener('click',()=>{
+ const section=currentSection(),custom=selectedCustom(),items=currentEntries();if(selectedIndex<0||!confirm('Delete this entry? Save changes to publish the deletion.'))return;
+ if(custom)custom.entries.splice(selectedIndex,1);else SD[section].splice(selectedIndex,1);
+ selectedIndex=Math.min(selectedIndex,currentEntries().length-1);dirty=true;renderEntryOptions();setStatus('Entry deleted. Save to publish the deletion.');
+});
+$('#adminNewSection').addEventListener('click',()=>{
+ const custom={id:crypto.randomUUID(),title:'New section',description:'',entries:[]};SD.customSections=SD.customSections||[];SD.customSections.push(custom);dirty=true;renderSectionOptions();sectionSelect.value=`custom:${custom.id}`;selectedIndex=0;renderEntryOptions();$('#customSectionTitle').focus();setStatus('New section created. Edit its title, add entries, then save.');
+});
+$('#adminDeleteSection').addEventListener('click',()=>{
+ const custom=selectedCustom();if(!custom||!confirm(`Delete the "${custom.title}" section and all its entries? Save to publish the deletion.`))return;
+ SD.customSections=SD.customSections.filter(section=>section.id!==custom.id);selectedIndex=0;SD.sectionOrder=getSectionOrder();dirty=true;renderSectionOptions();renderEntryOptions();setStatus('Section deleted. Save to publish the deletion.');
+});
+async function loadContent(){
+ const response=await fetch('/api/content',{cache:'no-store'}),body=await response.json();
+ if(response.status===401){login.hidden=false;editor.hidden=true;setLoginStatus('Please sign in to continue.',true);return false}
+ if(!response.ok)throw new Error(body.error||'Could not load saved content.');
+ keys.filter(key=>key!=='metrics').forEach(key=>{SD[key]=Array.isArray(body[key])?body[key]:[]});
+ SD.customSections=Array.isArray(body.customSections)?body.customSections:[];
+ SD.sectionOrder=Array.isArray(body.sectionOrder)?body.sectionOrder:[];
+ SD.metrics=Array.isArray(body.metrics)?body.metrics:defaultMetrics();
+ dirty=false;login.hidden=true;editor.hidden=false;renderSectionOptions();updateSite();renderEntryOptions();setStatus('Saved content loaded.');return true;
+}
+loginForm.addEventListener('submit',async event=>{
+ event.preventDefault();const button=loginForm.querySelector('button[type="submit"]');button.disabled=true;setLoginStatus('Signing in…');
+ try{
+  const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:password.value})}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Sign-in failed.');
+  password.value='';if(!await loadContent())setLoginStatus('Sign-in expired. Please try again.',true);
+ }catch(error){console.error('Could not sign in to portfolio editor:',error);setLoginStatus(error.message,true)}
+ finally{button.disabled=false}
+});
+$('#adminSave').addEventListener('click',async()=>{
+ const button=$('#adminSave');button.disabled=true;setStatus('Saving changes…');
+ try{
+  const response=await fetch('/api/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(makePayload())}),body=await response.json();
+  if(response.status===401){login.hidden=false;editor.hidden=true;setLoginStatus(body.error||'Your session expired. Please sign in again.',true)}
+  if(!response.ok)throw new Error(body.error||'Could not save changes.');
+  SD.sectionOrder=getSectionOrder();dirty=false;renderSectionOptions();updateSite();renderEntryOptions();contentChannel?.postMessage('content-published');setStatus('Changes saved and live on this site.');
+ }catch(error){console.error('Could not publish portfolio content:',error);setStatus(error.message,true)}
+ finally{button.disabled=false}
+});
+$('#adminDiscard').addEventListener('click',async()=>{try{await loadContent()}catch(error){console.error('Could not reload saved portfolio content:',error);setStatus(error.message,true)}});
+document.querySelectorAll('[data-admin-tab]').forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.adminTab)));
+$('#messageFilter').addEventListener('change',renderAdminMessages);
+$('#refreshMessages').addEventListener('click',loadMessages);
+$('#certificateForm').addEventListener('submit',async event=>{
+ event.preventDefault();const form=event.currentTarget,file=form.elements.file.files[0],button=form.querySelector('button[type="submit"]'),message=$('#certificateStatus');
+ if(!file){message.textContent='Choose a file to upload.';return}
+ if(file.size>3*1024*1024){message.textContent='Certificate files must be no larger than 3 MB.';return}
+ button.disabled=true;message.textContent='Uploading…';
+ try{
+  const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file)});
+  const response=await fetch('/api/certificates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:form.elements.title.value,fileName:file.name,data})}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not upload the certificate.');
+  form.reset();message.textContent='Certificate uploaded and published.';await Promise.all([loadAdminCertificates(),loadPublicCertificates()]);contentChannel?.postMessage('certificates-published');
+ }catch(error){console.error('Could not upload certificate:',error);message.textContent=error.message}
+ finally{button.disabled=false}
+});
+async function loadAdminCertificates(){
+ const list=$('#adminCertificateList');list.innerHTML='<p>Loading certificates…</p>';
+ try{
+  const response=await fetch('/api/certificates',{cache:'no-store'}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not load certificates.');
+  adminCertificates=body.certificates||[];
+  list.innerHTML=adminCertificates.length?adminCertificates.map(certificate=>`<article class="admin-card"><h3>${escapeHtml(certificate.title)}</h3><p class="admin-meta">${escapeHtml(certificate.file_name)} · ${escapeHtml(certificate.mime_type)}</p><div class="admin-actions"><a href="/api/certificate?id=${encodeURIComponent(certificate.id)}" target="_blank" rel="noopener">View</a><button type="button" data-delete-certificate="${escapeHtml(certificate.id)}">Delete</button></div></article>`).join(''):'<p>No certificates uploaded yet.</p>';
+ }catch(error){console.error('Could not load admin certificates:',error);list.innerHTML=`<p class="form-status error">${escapeHtml(error.message)}</p>`}
+}
+$('#adminCertificateList').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-delete-certificate]');if(!button||!confirm('Delete this certificate permanently?'))return;
+ button.disabled=true;
+ try{
+  const response=await fetch(`/api/certificates?id=${encodeURIComponent(button.dataset.deleteCertificate)}`,{method:'DELETE'}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not delete the certificate.');
+  await Promise.all([loadAdminCertificates(),loadPublicCertificates()]);contentChannel?.postMessage('certificates-published');
+ }catch(error){console.error('Could not delete certificate:',error);$('#certificateStatus').textContent=error.message;button.disabled=false}
+});
+function renderAdminMessages(){
+ const target=$('#adminMessageList'),filter=$('#messageFilter').value;
+ const messages=adminMessages.filter(message=>filter==='all'||message.status===filter);
+ target.innerHTML=messages.length?messages.map(message=>`<article class="admin-card"><div class="admin-meta">${escapeHtml(message.type)} · ${escapeHtml(message.status)} · ${escapeHtml(new Date(message.created_at).toLocaleString())}</div><h3>${escapeHtml(message.subject)}</h3><p>${escapeHtml(message.message)}</p><p><strong>${escapeHtml(message.name)}</strong> · <a href="mailto:${escapeHtml(message.email)}">${escapeHtml(message.email)}</a> · <a href="tel:${escapeHtml(message.phone)}">${escapeHtml(message.phone)}</a></p>${message.status==='pending'?`<div class="admin-actions"><button type="button" data-mark-replied="${escapeHtml(message.id)}">Mark replied (locks status)</button></div>`:'<p class="admin-meta">Status is locked as replied.</p>'}</article>`).join(''):'<p>No messages in this filter.</p>';
+}
+async function loadMessages(){
+ const target=$('#adminMessageList');target.innerHTML='<p>Loading messages…</p>';
+ try{
+  const response=await fetch('/api/messages',{cache:'no-store'}),body=await response.json();
+  if(response.status===401){login.hidden=false;editor.hidden=true;setLoginStatus(body.error||'Your session expired. Sign in again.',true);return}
+  if(!response.ok)throw new Error(body.error||'Could not load messages.');
+  adminMessages=body.messages||[];renderAdminMessages();$('#messageStatus').textContent=`${adminMessages.filter(message=>message.status==='pending').length} pending · ${adminMessages.filter(message=>message.status==='replied').length} replied`;
+ }catch(error){console.error('Could not load portfolio messages:',error);target.innerHTML=`<p class="form-status error">${escapeHtml(error.message)}</p>`}
+}
+$('#adminMessageList').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-mark-replied]');if(!button)return;
+ if(!confirm('Mark this message as replied? This status cannot be changed afterwards.'))return;
+ button.disabled=true;
+ try{
+  const response=await fetch('/api/messages',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:button.dataset.markReplied,status:'replied'})}),body=await response.json();
+  if(!response.ok)throw new Error(body.error||'Could not update message status.');
+  await loadMessages();
+ }catch(error){console.error('Could not update message status:',error);$('#messageStatus').textContent=error.message;button.disabled=false}
+});
+$('#adminLogout').addEventListener('click',async()=>{
+ if(dirty&&!confirm('Discard unsaved changes and sign out?'))return;
+ try{const response=await fetch('/api/auth/logout',{method:'POST'});if(!response.ok)throw new Error('Could not sign out.');dirty=false;editor.hidden=true;login.hidden=false;password.value='';setLoginStatus('You have signed out.');}
+ catch(error){console.error('Could not sign out of portfolio editor:',error);setStatus(error.message,true)}
+});
+function closeEditor(){if(dirty&&!confirm('Discard unsaved changes and close the editor?'))return;dialog.hidden=true;document.body.style.overflow='';password.value=''}
+$('#adminClose').addEventListener('click',closeEditor);
+dialog.addEventListener('click',event=>{if(event.target===dialog)closeEditor()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.hidden)closeEditor()});
+document.querySelector('a[href="#admin"]').addEventListener('click',async event=>{
+ event.preventDefault();dialog.hidden=false;document.body.style.overflow='hidden';selectedIndex=0;login.hidden=true;editor.hidden=true;setLoginStatus('');
+ try{
+  const response=await fetch('/api/auth/session',{cache:'no-store'}),session=await response.json();
+  if(!response.ok)throw new Error(session.error||'Could not check the admin session.');
+  if(!session.authenticated){login.hidden=false;setLoginStatus('Please sign in to continue.',true);password.focus();return}
+  await loadContent();setTab(selectedTab);
+ }catch(error){console.error('Could not load portfolio editor:',error);login.hidden=false;editor.hidden=true;setLoginStatus(error.message,true)}
+});
+renderSectionOptions();renderEntryOptions();
+})();
+</script>
+</body></html>
