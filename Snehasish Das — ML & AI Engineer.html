@@ -376,6 +376,67 @@ const stop=()=>{lenis.stop();Object.assign(H.style,{position:'relative',overflow
 const start=()=>{lenis.start();['position','overflow','height'].forEach(k=>H.style[k]='')};
 function grid(){const w=innerWidth,red=(1920-w)/1920*100,s=16-16*(red*.6666)/100;s>16?H.style.fontSize=s+'px':H.style.removeProperty('font-size')}
 grid();addEventListener('resize',grid);
+function initHomePointerEffect(){
+ const home=$('#home'),image=$('#base'),canvas=$('#cv'),context=canvas?.getContext('2d');
+ if(!home||!image||!canvas||!context)return;
+ const pointer=matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const enabled=()=>pointer.matches&&!reducedMotion.matches;
+ if(!enabled())return;
+ let width=0,height=0,dpr=1,x=0,y=0,targetX=0,targetY=0,opacity=0,targetOpacity=0,hovering=false,frame=0;
+ function resize(){
+  const bounds=home.getBoundingClientRect();
+  width=bounds.width;height=bounds.height;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  context.setTransform(dpr,0,0,dpr,0,0);
+  x=targetX=width/2;y=targetY=height/2;
+ }
+ function reset(){
+  hovering=false;opacity=targetOpacity=0;x=targetX=width/2;y=targetY=height/2;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;context.clearRect(0,0,width,height);image.style.removeProperty('transform');
+ }
+ function draw(){
+  frame=0;
+  const dx=targetX-x,dy=targetY-y,da=targetOpacity-opacity;
+  x+=dx*.16;y+=dy*.16;opacity+=da*.14;
+  context.clearRect(0,0,width,height);
+  if(opacity>.005){
+   const radius=Math.min(280,Math.max(140,Math.min(width,height)*.24));
+   const glow=context.createRadialGradient(x,y,0,x,y,radius);
+   glow.addColorStop(0,`rgba(177,95,44,${.15*opacity})`);
+   glow.addColorStop(.38,`rgba(177,95,44,${.055*opacity})`);
+   glow.addColorStop(1,'rgba(177,95,44,0)');
+   context.fillStyle=glow;context.fillRect(x-radius,y-radius,radius*2,radius*2);
+   context.beginPath();context.arc(x,y,28,0,Math.PI*2);
+   context.strokeStyle=`rgba(177,95,44,${.22*opacity})`;context.lineWidth=1;context.stroke();
+  }
+  if(enabled()){
+   const offsetX=(x/width-.5)*18,offsetY=(y/height-.5)*14;
+   image.style.transform=`translate3d(${offsetX.toFixed(2)}px,${offsetY.toFixed(2)}px,0) scale(1.045)`;
+  }
+  if(Math.abs(dx)>.15||Math.abs(dy)>.15||Math.abs(da)>.005)frame=requestAnimationFrame(draw);
+  else if(!hovering)image.style.removeProperty('transform');
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+ function move(event){
+  if(!enabled()||event.pointerType!=='mouse')return;
+  const bounds=home.getBoundingClientRect();
+  targetX=event.clientX-bounds.left;targetY=event.clientY-bounds.top;
+  targetOpacity=1;hovering=true;schedule();
+ }
+ function leave(){
+  if(!hovering)return;
+  hovering=false;targetX=width/2;targetY=height/2;targetOpacity=0;schedule();
+ }
+ function onResize(){if(enabled())resize();else reset()}
+ resize();
+ home.addEventListener('pointermove',move,{passive:true});
+ home.addEventListener('pointerleave',leave,{passive:true});
+ addEventListener('resize',onResize,{passive:true});
+ reducedMotion.addEventListener('change',onResize);
+}
+initHomePointerEffect();
 const goTo=id=>{const e=document.getElementById(id);if(!e)return;lenis.stop();setTimeout(()=>{scrollTo({top:e.getBoundingClientRect().top+pageYOffset,behavior:'smooth'});setTimeout(()=>lenis.start(),100)},50)};
 window.__route=()=>{if(location.pathname==='/contact')openMd('contact')};
 const ico=(i,c='')=>`<svg class="${c}"><use href="#${i}"/></svg>`;
