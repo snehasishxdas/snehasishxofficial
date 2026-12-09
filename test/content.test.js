@@ -182,5 +182,15 @@ test("keeps the embedded app valid, portraits visible, and sections reorderable"
   assert.match(html, /id="adminOrderSection"/);
   assert.match(html, /data-order-id="experience"/);
   assert.match(html, /data-order-id="activities"/);
+  assert.match(html, /function requestNewName\(label,maxLength\)/);
+  assert.match(html, /const title=requestNewName\('section',120\)/);
+  assert.match(html, /if\(nameField\)item\[nameField\]=name/);
+  assert.match(html, /function initMouseEffect\(\)/);
+  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.match(html, /const offsetX=\(x\/width-\.5\)\*32,offsetY=\(y\/height-\.5\)\*22/);
+  assert.match(html, /function prepareCardReveals\(\)/);
+  assert.match(html, /classList\.add\('rv','reveal-x'\)/);
+  assert.match(html, /@media\(min-width:1024px\)\{\.cards\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\}/);
+  assert.match(html, /@media\(min-width:1024px\)\{\.custom-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\}/);
   assert.doesNotMatch(html, /#about \.shell\{/);
 });
